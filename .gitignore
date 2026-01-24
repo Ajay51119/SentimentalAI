@@ -1,0 +1,101 @@
+# ===============================
+# Python
+# ===============================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+.pytest_cache/
+
+# ===============================
+# Virtual Environment
+# ===============================
+Senti/
+venv/
+.env/
+.env.local
+
+# ===============================
+# Streamlit
+# ===============================
+.streamlit/
+.streamlit/secrets.toml
+
+# ===============================
+# Model Files (VERY IMPORTANT)
+# ===============================
+*.h5
+*.pb
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.bin
+
+# Whisper downloaded models
+.whisper/
+models/
+
+# ===============================
+# Video / Audio Files
+# ===============================
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.flac
+
+uploaded_video.mp4
+reencoded_video.mp4
+converted_audio.wav
+output_video.mp4
+
+# ===============================
+# OpenCV / FFmpeg temp files
+# ===============================
+*.log
+*.tmp
+
+# ===============================
+# OS Files
+# ===============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===============================
+# IDEs / Editors
+# ===============================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ===============================
+# Jupyter (if any)
+# ===============================
+.ipynb_checkpoints/
+
+# ===============================
+# Cache / Downloads
+# ===============================
+cache/
+downloads/
+
+# ===============================
+# Environment / Credentials
+# ===============================
+*.env
+*.key
+*.pem
+*.json
+
+# ===============================
+# Misc
+# ===============================
+nohup.out

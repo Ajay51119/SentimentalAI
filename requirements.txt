@@ -1,0 +1,10 @@
+streamlit
+opencv-python
+opencv-python-headless
+torch
+whisper
+deepface
+transformers
+scikit-video
+ffmpeg-python
+numpy
