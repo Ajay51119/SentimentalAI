@@ -1,3 +1,4 @@
+
 import cv2
 import subprocess
 import whisper
@@ -7,28 +8,17 @@ import time
 from collections import Counter
 
 # Try to import utils, if not found, use inline functions
-try:
-    from Pages.utils import set_png_as_page_bg, apply_css_styles, user_authentication
-except ImportError:
-    st.error("❌ utils.py file not found. Please create utils.py in the same directory.")
-    st.info("📁 Expected location: C:\\Users\\Ajay Kumar\\Desktop\\SentimeantalAl\\Pages\\utils.py")
-    st.stop()
 
-# Try to import DeepFace with error handling
-DEEPFACE_AVAILABLE = False
+from utils import set_png_as_page_bg, apply_css_styles, user_authentication
 try:
     from deepface import DeepFace
     DEEPFACE_AVAILABLE = True
-except Exception as e:
-    st.warning(f"⚠️ DeepFace not available: {e}")
-    st.info("💡 To enable emotion detection, run: pip install tf-keras")
+except ImportError: 
+    DEEPFACE_AVAILABLE = False
+
 
 # Import transformers
-try:
-    from transformers import pipeline
-except ImportError:
-    st.error("❌ Transformers library not found. Please run: pip install transformers")
-    st.stop()
+from transformers import pipeline
 
 # Set background
 set_png_as_page_bg('background_img.jpg')
@@ -38,6 +28,8 @@ apply_css_styles()
 
 # User authentication
 user_authentication()
+ffmpeg_path = r"C:\ffmpeg\bin"  # Change this to your actual path
+os.environ["PATH"] = ffmpeg_path + os.pathsep + os.environ["PATH"]
 
 # Main content
 st.write("<div style='margin-top: 60px;'></div>", unsafe_allow_html=True)
@@ -45,9 +37,6 @@ st.markdown('<p class="title">Emosentia</p>', unsafe_allow_html=True)
 st.markdown('<p class="subtitle">Welcome, %s!</p>' % st.session_state.username, unsafe_allow_html=True)
 st.markdown('<p class="subtitle">Real-time Emotion and Sentiment Detection in Video Speech</p>', unsafe_allow_html=True)
 
-# Display feature status
-if not DEEPFACE_AVAILABLE:
-    st.info("ℹ️ Running in limited mode - Sentiment analysis only (no emotion detection)")
 
 # Initialize sentiment analysis model with error handling
 @st.cache_resource
@@ -186,9 +175,9 @@ if st.session_state.logged_in:
 
             # Load OpenCV's face detector only if DeepFace is available
             face_cascade = None
+            emotion_cache = {}  # Separate dictionary for caching emotions
             if DEEPFACE_AVAILABLE:
                 face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
-                face_cascade.last_emotion = {}
 
             # Progress bar
             progress_bar = st.progress(0)
@@ -294,11 +283,11 @@ if st.session_state.logged_in:
                                 else:
                                     emotion = emotion_analysis['dominant_emotion']
 
-                                face_cascade.last_emotion[(x, y)] = emotion
+                                emotion_cache[(x, y)] = emotion
                             except:
-                                emotion = face_cascade.last_emotion.get((x, y))
+                                emotion = emotion_cache.get((x, y))
                         else:
-                            emotion = face_cascade.last_emotion.get((x, y))
+                            emotion = emotion_cache.get((x, y))
 
                         if emotion:
                             label = emotion.capitalize()
